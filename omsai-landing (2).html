@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Sai Building Solutions | Premium Construction in Bangalore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --stone: #1a1714; --stone-mid: #2e2a26; --warm-white: #f7f4ef;
+    --parchment: #ede8df; --gold: #c4963a; --gold-light: #e2b96a;
+    --rust: #8c4a2f; --text-body: #3d3830; --text-muted: #7a7267;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--warm-white); color: var(--text-body); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px;
+    background: rgba(26,23,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,150,58,0.2);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 10px 60px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 44px; width: auto; display: block; transition: height 0.3s; }
+  nav.scrolled .nav-logo img { height: 34px; }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a { color: rgba(247,244,239,0.7); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; transition: color 0.2s; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold) !important; color: var(--stone) !important; padding: 10px 22px; border-radius: 2px; font-weight: 600 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+/* 
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,23,20,0.2) 0%, rgba(26,23,20,0.55) 50%, rgba(26,23,20,0.93) 100%),
+    url('https://www.omsaibuildingsolutions.com/images/OSBS-bg.webp') center/cover no-repeat;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 60px 80px; max-width: 820px; } */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--stone); padding: 100px 60px; gap: 60px; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(196,150,58,0.07); pointer-events: none; }
+.hero::after { content: ''; position: absolute; top: -160px; right: -160px; width: 760px; height: 760px; border-radius: 50%; border: 1px solid rgba(196,150,58,0.04); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; max-width: 640px; flex: 1; padding: 0; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 24px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: var(--serif); font-size: clamp(52px, 7vw, 96px); font-weight: 300; color: var(--warm-white); line-height: 1.05; margin-bottom: 28px; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 17px; font-weight: 300; color: rgba(247,244,239,0.72); max-width: 500px; line-height: 1.7; margin-bottom: 44px; }
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--stone); padding: 16px 36px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; display: inline-block; border-radius: 2px; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--warm-white); padding: 15px 36px; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid rgba(247,244,239,0.35); cursor: pointer; text-decoration: none; display: inline-block; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  /* .hero-stats { position: absolute; bottom: 0; right: 0; z-index: 3; background: rgba(26,23,20,0.7); backdrop-filter: blur(10px); border-top: 1px solid rgba(196,150,58,0.3); border-left: 1px solid rgba(196,150,58,0.3); display: flex; }
+  .stat-item { padding: 22px 30px; text-align: center; border-right: 1px solid rgba(196,150,58,0.2); }
+  .stat-item:last-child { border-right: none; } */
+  .hero-stats { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1px; margin-left: auto; }
+.stat-item { padding: 20px 28px; border: 1px solid rgba(196,150,58,0.12); background: rgba(196,150,58,0.04); min-width: 150px; }
+  .stat-num { font-family: var(--serif); font-size: 36px; font-weight: 600; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247,244,239,0.55); margin-top: 6px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .about-image { position: relative; overflow: hidden; }
+  .about-image .about-img-main { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-image .about-img-inset { position: absolute; bottom: 32px; right: 28px; width: 40%; border: 3px solid var(--warm-white); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .about-badge { position: absolute; bottom: 32px; left: 28px; z-index: 2; background: var(--gold); color: var(--stone); padding: 13px 18px; font-family: var(--serif); font-size: 13px; font-weight: 600; line-height: 1.4; max-width: 170px; }
+  .about-content { background: var(--stone); padding: 80px 70px; display: flex; flex-direction: column; justify-content: center; }
+  .section-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-eyebrow::after { content: ''; flex: 0 0 32px; height: 1px; background: var(--gold); }
+  .about-content h2 { font-family: var(--serif); font-size: clamp(34px, 3.5vw, 52px); font-weight: 300; color: var(--warm-white); line-height: 1.15; margin-bottom: 24px; }
+  .about-content h2 em { font-style: italic; color: var(--gold-light); }
+  .about-content p { font-size: 15px; color: rgba(247,244,239,0.65); line-height: 1.8; margin-bottom: 16px; }
+  .feature-list { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
+  .feature-list li { display: flex; align-items: center; gap: 14px; font-size: 14px; color: rgba(247,244,239,0.75); }
+  .feature-list li::before { content: ''; flex-shrink: 0; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  .services { padding: 100px 60px; background: var(--parchment); }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-header h2 { font-family: var(--serif); font-size: clamp(38px, 4vw, 58px); font-weight: 300; color: var(--stone); line-height: 1.1; margin-bottom: 14px; }
+  .section-header h2 em { font-style: italic; color: var(--rust); }
+  .section-header p { font-size: 16px; color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .service-card { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 4/5; transition: transform 0.3s; background: var(--stone); }
+  .service-card:hover { z-index: 2; transform: scale(1.02); }
+  .service-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
+  .service-card:hover .service-img { transform: scale(1.06); }
+  .service-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,23,20,0.95) 0%, rgba(26,23,20,0.2) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px 28px; }
+  .service-icon { width: 40px; height: 40px; border: 1px solid rgba(196,150,58,0.5); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 18px; }
+  .service-card h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--warm-white); line-height: 1.2; margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: rgba(247,244,239,0.6); line-height: 1.6; margin-bottom: 16px; }
+  .service-link { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: gap 0.2s; }
+  .service-card:hover .service-link { gap: 14px; }
+  .service-link::after { content: '→'; }
+
+  .packages { padding: 100px 60px; background: var(--stone); }
+  .packages .section-header h2 { color: var(--warm-white); }
+  .packages .section-header p { color: rgba(247,244,239,0.55); }
+  .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(196,150,58,0.1); border: 1px solid rgba(196,150,58,0.1); max-width: 1200px; margin: 0 auto; }
+  .pkg-card { background: var(--stone-mid); padding: 38px 28px; position: relative; transition: background 0.2s; }
+  .pkg-card:hover, .pkg-card.featured { background: #2a2520; }
+  .pkg-card.featured { border-top: 2px solid var(--gold); }
+  .pkg-badge { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--stone); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 14px; white-space: nowrap; }
+  .pkg-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .pkg-price { font-family: var(--serif); font-size: 38px; font-weight: 600; color: var(--warm-white); line-height: 1; margin-bottom: 4px; }
+  .pkg-price sup { font-size: 18px; font-weight: 300; vertical-align: super; }
+  .pkg-unit { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .pkg-features li { font-size: 13px; color: rgba(247,244,239,0.6); display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+  .pkg-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+  .pkg-brands { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; padding-top: 14px; border-top: 1px solid rgba(196,150,58,0.15); }
+  .pkg-brands img { height: 20px; width: auto; opacity: 0.55; filter: grayscale(100%) brightness(2); transition: opacity 0.2s, filter 0.2s; }
+  .pkg-card:hover .pkg-brands img { opacity: 0.9; filter: grayscale(0%); }
+  .pkg-btn { display: block; width: 100%; text-align: center; padding: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(196,150,58,0.4); color: var(--gold-light); text-decoration: none; cursor: pointer; background: transparent; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .pkg-btn:hover, .pkg-card.featured .pkg-btn { background: var(--gold); color: var(--stone); border-color: var(--gold); }
+
+  .process { padding: 100px 60px; background: var(--warm-white); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 1100px; margin: 0 auto; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .step { padding: 0 28px; text-align: center; }
+  .step-num { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-family: var(--serif); font-size: 26px; font-weight: 300; color: var(--gold); background: var(--warm-white); position: relative; z-index: 1; }
+  .step h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--stone); margin-bottom: 12px; }
+  .step p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  .projects { padding: 100px 0 0; background: var(--stone); }
+  .projects-header { padding: 0 60px; margin-bottom: 50px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .projects-header h2 { font-family: var(--serif); font-size: clamp(38px,4vw,56px); font-weight: 300; color: var(--warm-white); }
+  .projects-header h2 em { font-style: italic; color: var(--gold-light); }
+  .btn-outline-gold { border: 1px solid rgba(196,150,58,0.5); color: var(--gold-light); padding: 12px 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, color 0.2s; white-space: nowrap; display: inline-block; }
+  .btn-outline-gold:hover { background: var(--gold); color: var(--stone); border-color: var(--gold); }
+  .projects-scroll { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .projects-scroll::-webkit-scrollbar { display: none; }
+  .project-card { flex: 0 0 360px; position: relative; height: 480px; overflow: hidden; }
+  .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+  .project-card:hover img { transform: scale(1.05); }
+  .project-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(26,23,20,0.95) 0%, transparent 100%); padding: 60px 28px 28px; }
+  .project-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .project-card h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--warm-white); }
+  .project-card span { font-size: 12px; color: rgba(247,244,239,0.5); }
+
+  .before-after { padding: 100px 60px; background: var(--parchment); }
+  .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .ba-card-inner { position: relative; aspect-ratio: 4/3; overflow: hidden; cursor: ew-resize; user-select: none; }
+  .ba-before, .ba-after { position: absolute; inset: 0; }
+  .ba-before img, .ba-after img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba-after { clip-path: inset(0 50% 0 0); }
+  .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--gold); z-index: 3; pointer-events: none; transition: left 0.05s; }
+  .ba-divider-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 32px; height: 32px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--stone); font-weight: 700; z-index: 4; pointer-events: none; }
+  .ba-labels { display: flex; justify-content: space-between; padding: 10px 0 0; }
+  .ba-labels span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .ba-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--stone); margin-top: 6px; }
+
+  .clients-bar { padding: 56px 60px; background: var(--stone); overflow: hidden; }
+  .clients-bar h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 36px; }
+  .brands-track-wrap { overflow: hidden; }
+  .brands-track { display: flex; gap: 70px; align-items: center; animation: scroll-brands 20s linear infinite; width: max-content; }
+  .brands-track img { height: 38px; width: auto; filter: grayscale(100%) brightness(2.5); opacity: 0.45; transition: opacity 0.3s, filter 0.3s; flex-shrink: 0; }
+  .brands-track img:hover { opacity: 1; filter: none; }
+  @keyframes scroll-brands { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .testimonials { padding: 100px 60px; background: var(--warm-white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .testi-card { background: var(--parchment); padding: 36px; border-left: 3px solid var(--gold); position: relative; }
+  .testi-card::before { content: '\201C'; font-family: var(--serif); font-size: 80px; color: rgba(196,150,58,0.15); position: absolute; top: 10px; right: 20px; line-height: 1; }
+  .testi-text { font-size: 15px; line-height: 1.75; color: var(--text-body); margin-bottom: 24px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--gold); }
+  .testi-name { font-weight: 600; font-size: 14px; color: var(--stone); }
+  .testi-role { font-size: 12px; color: var(--text-muted); }
+  .testi-stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+
+  .banking { padding: 80px 60px; background: var(--parchment); }
+  .banking-inner { max-width: 1100px; margin: 0 auto; }
+  .banking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .banking-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .bank-logo-card { background: var(--warm-white); padding: 20px 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,0.07); transition: box-shadow 0.2s; }
+  .bank-logo-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .bank-logo-card img { height: 30px; width: auto; object-fit: contain; filter: grayscale(30%); transition: filter 0.2s; }
+  .bank-logo-card:hover img { filter: none; }
+  .banking-text h3 { font-family: var(--serif); font-size: 34px; font-weight: 300; color: var(--stone); margin-bottom: 16px; line-height: 1.2; }
+  .banking-text h3 em { font-style: italic; color: var(--rust); }
+  .banking-text p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+  .banking-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .banking-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-body); }
+  .banking-features li::before { content: '✔'; color: var(--gold); font-size: 12px; }
+
+  .blogs { padding: 100px 60px; background: var(--stone); }
+  .blogs .section-header h2 { color: var(--warm-white); }
+  .blogs .section-header p { color: rgba(247,244,239,0.55); }
+  .blogs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .blog-card { background: var(--stone-mid); overflow: hidden; }
+  .blog-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; transition: transform 0.4s; }
+  .blog-card:hover img { transform: scale(1.04); }
+  .blog-content { padding: 24px 24px 28px; }
+  .blog-date { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .blog-card h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--warm-white); line-height: 1.35; margin-bottom: 16px; }
+  .blog-card a { text-decoration: none; display: block; }
+  .blog-card a:hover h3 { color: var(--gold-light); }
+  .blog-link { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .blog-link::after { content: '→'; }
+
+  .cta-section { position: relative; padding: 120px 60px; background: url('https://www.omsaibuildingsolutions.com/images/faq-bg.webp') center/cover no-repeat; text-align: center; }
+  .cta-section::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,23,20,0.91) 0%, rgba(140,74,47,0.65) 100%); }
+  .cta-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .cta-content h2 { font-family: var(--serif); font-size: clamp(42px, 5vw, 68px); font-weight: 300; color: var(--warm-white); line-height: 1.1; margin-bottom: 20px; }
+  .cta-content h2 em { font-style: italic; color: var(--gold-light); }
+  .cta-content p { font-size: 17px; color: rgba(247,244,239,0.7); margin-bottom: 40px; line-height: 1.7; }
+  .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-strip { display: flex; justify-content: center; gap: 40px; margin-top: 50px; flex-wrap: wrap; }
+  .contact-item { display: flex; align-items: center; gap: 12px; color: rgba(247,244,239,0.65); font-size: 14px; }
+  .contact-item strong { color: var(--warm-white); font-weight: 500; }
+
+  footer { background: #111009; color: rgba(247,244,239,0.45); padding: 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; border-top: 1px solid rgba(196,150,58,0.1); }
+  .footer-logo { height: 48px; width: auto; margin-bottom: 16px; display: block; }
+  .footer-brand p { font-size: 14px; line-height: 1.8; }
+  .footer-col h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(247,244,239,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { background: #0c0a07; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(247,244,239,0.3); border-top: 1px solid rgba(255,255,255,0.04); }
+
+  @media (max-width: 900px) {
+    nav { padding: 12px 20px; } nav.scrolled { padding: 8px 20px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 20px 140px; }
+    .hero-stats { position: relative; width: 100%; flex-wrap: wrap; }
+    .stat-item { padding: 14px 16px; flex: 1; }
+    .about { grid-template-columns: 1fr; }
+    .about-image { height: 350px; }
+    .about-content { padding: 48px 24px; }
+    .services { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .packages { padding: 60px 20px; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .process { padding: 60px 20px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .projects-header { padding: 0 20px; }
+    .project-card { flex: 0 0 280px; height: 360px; }
+    .before-after { padding: 60px 20px; }
+    .ba-grid { grid-template-columns: 1fr; }
+    .clients-bar { padding: 40px 20px; }
+    .testimonials { padding: 60px 20px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .banking { padding: 60px 20px; }
+    .banking-grid { grid-template-columns: 1fr; }
+    .blogs { padding: 60px 20px; }
+    .blogs-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 80px 20px; }
+    footer { grid-template-columns: 1fr 1fr; padding: 40px 20px; gap: 28px; }
+    .footer-bottom { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .services-grid, .packages-grid { grid-template-columns: 1fr; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="https://www.omsaibuildingsolutions.com/images/OSBS-logo1.webp" alt="Om Sai Building Solutions">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bangalore's Trusted Builders</div>
+    <h1>Building <em>lives,</em><br>not just structures.</h1>
+    <p class="hero-sub">From blueprint to completion, Om Sai delivers residential, commercial, and turnkey projects with meticulous craftsmanship and complete transparency.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#packages" class="btn-ghost">View Packages</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num">2M+</div><div class="stat-label">Sq.Ft Completed</div></div>
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Awards Won</div></div>
+  </div>
+</section>
+
+
+<section class="about" id="about">
+  <div class="about-image">
+    <img class="about-img-main" src="https://www.omsaibuildingsolutions.com/images/om.webp" alt="Om Sai Building Solutions project">
+    <img class="about-img-inset" src="https://www.omsaibuildingsolutions.com/images/m.webp" alt="Om Sai interior design">
+    <div class="about-badge">Trusted by Sattva · Capgemini · Concorde</div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2>Crafting excellence,<br><em>building trust</em></h2>
+    <p>We are one of Bangalore's most respected construction firms — known for delivering quality residential homes, commercial spaces, and luxury interiors with precision and integrity.</p>
+    <p>Every project is backed by expert engineers, transparent pricing, and an unwavering commitment to deadlines.</p>
+    <ul class="feature-list">
+      <li>End-to-end turnkey solutions with a single point of contact</li>
+      <li>3D planning before a single brick is laid</li>
+      <li>Branded materials — TATA, JSW, UltraTech, Jaquar</li>
+      <li>Quality control visits and real-time site updates</li>
+      <li>Backed by 6 major banking partners for home loans</li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="align-self:flex-start;margin-top:8px;">Talk to an Expert</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">What We Build</div>
+    <h2>Our <em>Specialisations</em></h2>
+    <p>From dream homes to landmark commercial spaces — every project gets the same uncompromising attention.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/Residential-Service.webp')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">🏠</div>
+        <h3>Residential Construction</h3>
+        <p>Bespoke homes built with premium materials and precise engineering for lasting comfort.</p>
+        <a href="https://www.omsaibuildingsolutions.com/Residential-Construction.php" class="service-link">Explore</a>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/Commercial-Service.webp')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">🏢</div>
+        <h3>Commercial Construction</h3>
+        <p>Functional, modern business spaces designed for efficiency and long-term performance.</p>
+        <a href="https://www.omsaibuildingsolutions.com/Commercial-Construction.php" class="service-link">Explore</a>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/Interior-Design.webp')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">✦</div>
+        <h3>Interior Design</h3>
+        <p>Spaces that marry aesthetics with function — from contemporary minimalism to rich style.</p>
+        <a href="https://www.omsaibuildingsolutions.com/Interior-Designing.php" class="service-link">Explore</a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/Turnkey-Project.webp')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">🔑</div>
+        <h3>Turnkey Projects</h3>
+        <p>Concept to handover — complete project management with zero hassle for you.</p>
+        <a href="https://www.omsaibuildingsolutions.com/Turnkey-Service.php" class="service-link">Explore</a>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/3D-Planning&Design.webp')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">📐</div>
+        <h3>3D Planning &amp; Design</h3>
+        <p>Walk through your future home before construction begins with photorealistic 3D renders.</p>
+        <a href="https://www.omsaibuildingsolutions.com/3D-Planning-Design.php" class="service-link">Explore</a>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-img" style="background-image:url('https://www.omsaibuildingsolutions.com/images/renovation.jpg')"></div>
+      <div class="service-overlay">
+        <div class="service-icon">🔨</div>
+        <h3>Renovation &amp; Remodelling</h3>
+        <p>Breathe new life into existing spaces with skilled craftsmanship and premium finishes.</p>
+        <a href="https://www.omsaibuildingsolutions.com/Renovation.php" class="service-link">Explore</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;color:var(--gold)">Transparent Pricing</div>
+    <h2 style="color:var(--warm-white)">Construction <em style="color:var(--gold-light)">Packages</em></h2>
+    <p>Every package includes dedicated site supervision, branded materials, and daily project updates.</p>
+  </div>
+  <div class="packages-grid reveal">
+    <div class="pkg-card">
+      <div class="pkg-name">Basic</div>
+      <div class="pkg-price"><sup>₹</sup>1,950</div>
+      <div class="pkg-unit">per sq.ft</div>
+      <ul class="pkg-features">
+        <li>2D layout + structural design</li>
+        <li>Fe550 steel &amp; branded cement</li>
+        <li>10 ft ceiling height</li>
+        <li>Flooring up to ₹50/sqft</li>
+        <li>Dedicated site engineer</li>
+      </ul>
+      <div class="pkg-brands">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/prime-gold2.webp" alt="Prime Gold">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/bharathi-cement.webp" alt="Bharathi Cement">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/finolex.webp" alt="Finolex">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/asian-paint.webp" alt="Asian Paints">
+      </div>
+      <a href="https://www.omsaibuildingsolutions.com/cost_estimator.php" class="pkg-btn">Get Estimate</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Best Seller</div>
+      <div class="pkg-name">Standard</div>
+      <div class="pkg-price"><sup>₹</sup>2,100</div>
+      <div class="pkg-unit">per sq.ft</div>
+      <ul class="pkg-features">
+        <li>3D elevation + drawings</li>
+        <li>Anti-termite treatment</li>
+        <li>Flooring up to ₹100/sqft</li>
+        <li>Teak main door</li>
+        <li>QC visits twice a week</li>
+      </ul>
+      <div class="pkg-brands">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/a-one-gold.webp" alt="A-One Gold">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/chettinad.webp" alt="Chettinad">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/finolex.webp" alt="Finolex">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/asian-paint.webp" alt="Asian Paints">
+      </div>
+      <a href="https://www.omsaibuildingsolutions.com/cost_estimator.php" class="pkg-btn">Get Estimate</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price"><sup>₹</sup>2,450</div>
+      <div class="pkg-unit">per sq.ft</div>
+      <ul class="pkg-features">
+        <li>JSW / Jindal premium steel</li>
+        <li>Marble/Granite up to ₹140/sqft</li>
+        <li>Jaquar CP fittings</li>
+        <li>Designer teak doors</li>
+        <li>Enhanced paint finish</li>
+      </ul>
+      <div class="pkg-brands">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/dalmia.webp" alt="Dalmia">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/meenakshi.webp" alt="Meenakshi">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/finolex.webp" alt="Finolex">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/asian-paint.webp" alt="Asian Paints">
+      </div>
+      <a href="https://www.omsaibuildingsolutions.com/cost_estimator.php" class="pkg-btn">Get Estimate</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Ultra Premium</div>
+      <div class="pkg-price"><sup>₹</sup>2,850</div>
+      <div class="pkg-unit">per sq.ft</div>
+      <ul class="pkg-features">
+        <li>TATA / Jindal steel</li>
+        <li>Premium flooring ₹160/sqft</li>
+        <li>EV charging provision</li>
+        <li>Smart lock for main door</li>
+        <li>Royale Luxury paint</li>
+      </ul>
+      <div class="pkg-brands">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/jindal.webp" alt="Jindal">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/ramco.webp" alt="Ramco">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/finolex.webp" alt="Finolex">
+        <img src="https://www.omsaibuildingsolutions.com/images/brands/asian-paint.webp" alt="Asian Paints">
+      </div>
+      <a href="https://www.omsaibuildingsolutions.com/cost_estimator.php" class="pkg-btn">Get Estimate</a>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="https://www.omsaibuildingsolutions.com/full_packages.php" class="btn-outline-gold">View All Packages incl. Luxe Series ₹3,795–₹6,150 →</a>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">How It Works</div>
+    <h2>Our <em>Proven Process</em></h2>
+    <p>A structured approach that keeps you informed and in control at every stage.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal"><div class="step-num">1</div><h3>Consult</h3><p>We understand your vision, budget, and requirements — no commitments, just clarity.</p></div>
+    <div class="step reveal reveal-delay-1"><div class="step-num">2</div><h3>Design</h3><p>Detailed blueprints and photorealistic 3D models give you a complete picture before we break ground.</p></div>
+    <div class="step reveal reveal-delay-2"><div class="step-num">3</div><h3>Build</h3><p>Skilled engineers execute with branded materials, quality checkpoints, and daily site updates.</p></div>
+    <div class="step reveal reveal-delay-3"><div class="step-num">4</div><h3>Handover</h3><p>We deliver on time, on budget — and walk you through every detail of your finished space.</p></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="projects-header reveal">
+    <h2>Recent <em>Projects</em></h2>
+    <a href="https://www.omsaibuildingsolutions.com/osbs_projects.php" class="btn-outline-gold">View All Projects</a>
+  </div>
+  <div class="projects-scroll">
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Geown-Oasis.webp" alt="Geown Oasis">
+      <div class="project-info"><div class="project-type">Residential · Marathahalli</div><h3>Geown Oasis</h3><span>Premium Package</span></div>
+    </div>
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Capgemini.webp" alt="Capgemini">
+      <div class="project-info"><div class="project-type">Commercial · Whitefield</div><h3>Capgemini</h3><span>Turnkey B2B Project</span></div>
+    </div>
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Concorde-Luxepolis.webp" alt="Concorde Luxepolis">
+      <div class="project-info"><div class="project-type">Residential · Sarjapur</div><h3>Concorde Luxepolis</h3><span>Signature Package</span></div>
+    </div>
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Concorde-Napavalley.webp" alt="Concorde Napa Valley">
+      <div class="project-info"><div class="project-type">Residential · Bangalore</div><h3>Concorde Napa Valley</h3><span>Ultra Premium Package</span></div>
+    </div>
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Raffles-Park2.webp" alt="Raffles Park">
+      <div class="project-info"><div class="project-type">Interior · Koramangala</div><h3>Raffles Park</h3><span>Luxury Interior Design</span></div>
+    </div>
+    <div class="project-card">
+      <img src="https://www.omsaibuildingsolutions.com/images/Sattva.webp" alt="Sattva Business Park">
+      <div class="project-info"><div class="project-type">Commercial · Electronic City</div><h3>Sattva Business Park</h3><span>B2B Turnkey Project</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="before-after">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">Transformations</div>
+    <h2>Before &amp; <em>After</em></h2>
+    <p>Drag or hover to reveal the transformation.</p>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-card reveal">
+      <div class="ba-card-inner">
+        <div class="ba-before"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/before-image1.jpeg" alt="Before - Residential Home"></div>
+        <div class="ba-after"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/after-image1.jpeg" alt="After - Residential Home"></div>
+        <div class="ba-divider"><div class="ba-divider-btn">◀▶</div></div>
+      </div>
+      <div class="ba-labels"><span>Before</span><span>After</span></div>
+      <div class="ba-title">Residential Home · Bengaluru</div>
+    </div>
+    <div class="ba-card reveal reveal-delay-1">
+      <div class="ba-card-inner">
+        <div class="ba-before"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/before-image2.jpeg" alt="Before - Interior Project"></div>
+        <div class="ba-after"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/after-image2.jpeg" alt="After - Interior Project"></div>
+        <div class="ba-divider"><div class="ba-divider-btn">◀▶</div></div>
+      </div>
+      <div class="ba-labels"><span>Before</span><span>After</span></div>
+      <div class="ba-title">Interior Project · Marathahalli</div>
+    </div>
+    <div class="ba-card reveal reveal-delay-2">
+      <div class="ba-card-inner">
+        <div class="ba-before"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/before-image3.jpeg" alt="Before - Commercial Space"></div>
+        <div class="ba-after"><img src="https://www.omsaibuildingsolutions.com/images/before-after-images/after-image3.jpeg" alt="After - Commercial Space"></div>
+        <div class="ba-divider"><div class="ba-divider-btn">◀▶</div></div>
+      </div>
+      <div class="ba-labels"><span>Before</span><span>After</span></div>
+      <div class="ba-title">Commercial Space · Bengaluru</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="https://www.omsaibuildingsolutions.com/Before-After-Gallery.php" class="btn-primary" style="background:var(--stone);color:var(--warm-white);">View Full Gallery</a>
+  </div>
+</section>
+
+<div class="clients-bar">
+  <h4>Trusted by Leading Brands</h4>
+  <div class="brands-track-wrap">
+    <div class="brands-track">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/1.webp" alt="Sattva Group">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/2.webp" alt="Capgemini">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/3.webp" alt="Concorde">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/4.webp" alt="Geown">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/5.webp" alt="OSBC Group">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/1.webp" alt="Sattva Group">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/2.webp" alt="Capgemini">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/3.webp" alt="Concorde">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/4.webp" alt="Geown">
+      <img src="https://www.omsaibuildingsolutions.com/images/partnered-brand/5.webp" alt="OSBC Group">
+    </div>
+  </div>
+</div>
+
+<section class="testimonials">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">Client Stories</div>
+    <h2>What Our Clients <em>Say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Very satisfied with the construction quality and timely execution. The team kept us updated every step of the way."</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://www.omsaibuildingsolutions.com/images/testinomial1.jpeg" alt="Client 1">
+        <div><div class="testi-name">Satisfied Client</div><div class="testi-role">Residential Project · Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Professional team and excellent interior finishing. They understood our vision perfectly and delivered beyond expectations."</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://www.omsaibuildingsolutions.com/images/testinomial2.jpeg" alt="Client 2">
+        <div><div class="testi-name">Happy Homeowner</div><div class="testi-role">Residential Project · Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Clear communication and smooth project coordination throughout. Om Sai made the entire construction process completely stress-free."</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://www.omsaibuildingsolutions.com/images/testinomial3.jpeg" alt="Client 3">
+        <div><div class="testi-name">Commercial Client</div><div class="testi-role">Residential Project · Bengaluru</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="https://www.omsaibuildingsolutions.com/Our-Happy-Clients.php" class="btn-outline-gold" style="border-color:rgba(196,150,58,0.4);color:var(--gold);">View All Testimonials</a>
+  </div>
+</section>
+
+<section class="banking">
+  <div class="banking-inner">
+    <div class="banking-grid">
+      <div class="banking-logos reveal">
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/sbi.webp" alt="SBI"></div>
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/hdfc.webp" alt="HDFC"></div>
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/icici.webp" alt="ICICI"></div>
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/axis.webp" alt="Axis Bank"></div>
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/pnb.webp" alt="PNB"></div>
+        <div class="bank-logo-card"><img src="https://www.omsaibuildingsolutions.com/images/banks/kotak.webp" alt="Kotak Mahindra"></div>
+      </div>
+      <div class="banking-text reveal reveal-delay-1">
+        <div class="section-eyebrow">Loan Assistance</div>
+        <h3>Easy home<br><em>construction loans</em></h3>
+        <p>Our team works closely with 6 major banks to help you secure the right financing for your dream home — with zero hassle and full documentation support.</p>
+        <ul class="banking-features">
+          <li>Quick loan assistance &amp; documentation support</li>
+          <li>Low interest guidance &amp; faster approvals</li>
+          <li>Trusted banking network, transparent process</li>
+          <li>End-to-end personalized financial consultation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blogs">
+  <div class="section-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;color:var(--gold)">Knowledge Hub</div>
+    <h2 style="color:var(--warm-white)">News &amp; <em style="color:var(--gold-light)">Blogs</em></h2>
+    <p>Expert insights on construction, interiors, and real estate in Bangalore.</p>
+  </div>
+  <div class="blogs-grid">
+    <div class="blog-card reveal">
+      <a href="https://www.omsaibuildingsolutions.com/2BHK-vs-3BHK-Interior-Cost-in-Bangalore-2026.php">
+        <img src="https://www.omsaibuildingsolutions.com/images/blog-images/2bhk-vs-3bhk-interior-cost-bangalore-2026.webp" alt="2BHK vs 3BHK Interior Cost">
+        <div class="blog-content">
+          <div class="blog-date">01 Jun 2026</div>
+          <h3>2BHK vs 3BHK Interior Cost in Bangalore (2026 Comparison)</h3>
+          <span class="blog-link">Read Article</span>
+        </div>
+      </a>
+    </div>
+    <div class="blog-card reveal reveal-delay-1">
+      <a href="https://www.omsaibuildingsolutions.com/How-Much-Time-Does-It-Take-To-Build-A-House-In-Bangalore-2026.php">
+        <img src="https://www.omsaibuildingsolutions.com/images/blog-images/house-construction-time-bangalore-2026.jpg" alt="House Construction Timeline">
+        <div class="blog-content">
+          <div class="blog-date">25 May 2026</div>
+          <h3>How Much Time Does It Take to Build a House in Bangalore? (2026 Guide)</h3>
+          <span class="blog-link">Read Article</span>
+        </div>
+      </a>
+    </div>
+    <div class="blog-card reveal reveal-delay-2">
+      <a href="https://www.omsaibuildingsolutions.com/House-Construction-In-Bangalore-For-IT-Employees-2026.php">
+        <img src="https://www.omsaibuildingsolutions.com/images/blog-images/house-construction-it-employees-bangalore-2026.jpg" alt="House Construction for IT Employees">
+        <div class="blog-content">
+          <div class="blog-date">18 May 2026</div>
+          <h3>House Construction for IT Employees in Bangalore (2026) — A Complete Guide</h3>
+          <span class="blog-link">Read Article</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-content reveal">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:16px;color:var(--gold-light)">Ready to Build?</div>
+    <h2>Let's build something <em>exceptional</em> together.</h2>
+    <p>Tell us about your project and our team will reach out within 24 hours with a free consultation and detailed estimate.</p>
+    <div class="cta-actions">
+      <a href="https://www.omsaibuildingsolutions.com/cost_estimator.php" class="btn-primary">Get Free Estimate</a>
+      <a href="https://wa.link/i3j4dz" class="btn-ghost">💬 WhatsApp Us</a>
+    </div>
+    <div class="contact-strip">
+      <div class="contact-item"><span style="font-size:18px">📞</span><span><strong>+91 74835 88894</strong></span></div>
+      <div class="contact-item"><span style="font-size:18px">✉️</span><span><strong>omsaibuildingsolutions@gmail.com</strong></span></div>
+      <div class="contact-item"><span style="font-size:18px">📍</span><span><strong>Marathahalli, Bangalore – 560037</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <img class="footer-logo" src="https://www.omsaibuildingsolutions.com/images/OSBS-logo1.webp" alt="Om Sai Building Solutions">
+    <p>Trusted residential &amp; commercial construction in Bangalore. Delivering quality, innovation, and excellence — from blueprint to reality.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <ul>
+      <li><a href="https://www.omsaibuildingsolutions.com/Residential-Construction.php">Residential</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Commercial-Construction.php">Commercial</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Interior-Designing.php">Interior Design</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Turnkey-Service.php">Turnkey Projects</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/3D-Planning-Design.php">3D Planning</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Renovation.php">Renovation</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="https://www.omsaibuildingsolutions.com/About-Us.php">About Us</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/osbs_projects.php">Our Projects</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/full_packages.php">Packages</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/cost_estimator.php">Cost Estimator</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Blogs.php">Blogs</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Contact-Us.php">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Connect</h4>
+    <ul>
+      <li><a href="https://www.facebook.com/profile.php?id=61573894705949">Facebook</a></li>
+      <li><a href="https://www.instagram.com/om_sai_building_solutions/">Instagram</a></li>
+      <li><a href="https://x.com/OmSai_OSBS">Twitter / X</a></li>
+      <li><a href="https://wa.link/i3j4dz">WhatsApp</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/broucher.php">Brochure</a></li>
+      <li><a href="https://www.omsaibuildingsolutions.com/Careers.php">Careers</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Om Sai Building Solutions. All rights reserved.</span>
+  <span>
+    <a href="https://www.omsaibuildingsolutions.com/privacypolicy.php" style="color:inherit;text-decoration:none;">Privacy</a> ·
+    <a href="https://www.omsaibuildingsolutions.com/terms&conditions.php" style="color:inherit;text-decoration:none;">Terms</a>
+  </span>
+</div>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.ba-card-inner').forEach(card => {
+    const after = card.querySelector('.ba-after');
+    const divider = card.querySelector('.ba-divider');
+    function move(x, rect) {
+      const pct = Math.max(0, Math.min(100, ((x - rect.left) / rect.width) * 100));
+      after.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      divider.style.left = pct + '%';
+    }
+    card.addEventListener('mousemove', e => { move(e.clientX, card.getBoundingClientRect()); });
+    card.addEventListener('mouseleave', () => {
+      after.style.clipPath = 'inset(0 50% 0 0)';
+      divider.style.left = '50%';
+    });
+    let dragging = false;
+    card.addEventListener('mousedown', () => dragging = true);
+    window.addEventListener('mouseup', () => dragging = false);
+    card.addEventListener('touchmove', e => {
+      e.preventDefault();
+      move(e.touches[0].clientX, card.getBoundingClientRect());
+    }, { passive: false });
+  });
+</script>
+</body>
+</html>
